@@ -7,9 +7,10 @@ const url = `http://localhost:${PORT}/index.html`;
 
 let server;
 
-test.setTimeout(5000);
+
 
 test.beforeAll(async () => {
+  test.setTimeout(5000);
   const fileServer = new nodeStatic.Server('./', { cache: 0 });
   server = http.createServer((req, res) => {
     req.addListener('end', () => {
